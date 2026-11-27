@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<section class="profava">
+    <div class="imgava">
+        <img src="{{url_for('static',filename=user.avatar)}}">
+        <div class="imgshad"></div>
+    </div>
+
+    <h2>{{user.name}}</h2>
+    <div class="profpts">
+        <h3>0 Points</h3>
+    </div>
+
+</section>
+{% endblock  %}

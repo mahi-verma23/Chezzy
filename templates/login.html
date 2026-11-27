@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>  {% block title %}Login{% endblock title %}</title>
+    <link href="{{url_for('static',filename='style.css')}}" rel="stylesheet">
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Averia+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Chelsea+Market&family=Fredoka:wght@300..700&family=Momo+Trust+Display&family=Patua+One&family=Sniglet:wght@400;800&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+</head>
+<body>
+    <main class="register">
+        <header class="upper-bar">
+            <div class="left">
+                <div class="logo">
+                    <img src="{{url_for('static',filename='assets/apple-touch-icon.png')}}">
+                    <h1>Chezzy</h1>
+                </div>
+            </div>
+        </header>
+        <div class="mainbox">
+            <video class="bgmp4" autoplay loop muted playsinline>
+                <source src="{{ url_for('static', filename='assets/bg.mp4') }}" type="video/mp4">
+            </video>
+            <div class="registerbox">
+                <h1 style="margin-top:0;">Sign In</h1>
+                <form action="{{url_for('login')}}" method="POST">
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="enter your email">
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password">
+
+
+                    <button class="create" type="submit">Sign in</button>
+
+                    <a href="#" style="text-align:center; display:block";> Forgot password</a>
+                    <p> <a href="{{url_for('register')}}" style="align-self: center;"> New User? Register here. </a></p>
+
+                </form>
+            </div>
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}    
+                <div class="styling {{category}}">{{message}}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        </div>
+
+    </main>
+    <script src="{{url_for('static',filename='style.js')}}" ></script>
+
+</body>
+</html>
