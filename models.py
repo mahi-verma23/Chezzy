@@ -1,6 +1,13 @@
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime,timezone 
 
+
+ALLOWED_VIBES=["cozy","pet-friendly","outdoor","study-friendly","vegan","wifi","rooftop","music","dance-floor","family","kids-friendly","work-friendly","breakfast",
+"quiet","vintage","date-spot","late-night","bookish","board-games","pure-veg","restaurant","fine-dining","party","buffet","bar","thai","chinese","italian","bakery","korean"]
+
+DEFAULT_FOODITEMS=["Cold Coffee","Brownie","Tiramisu","Sandwich","Garlic Bread","Hot Chocolate","Latte",
+                   "Mocha","Matcha","Chai","Mojito","Peri-Peri Fries","Pizza","Cheesecake","Waffles","Noodles",
+                   "Paneer","Momos","Biryani","Fried Rice"]
 db = SQLAlchemy()
 
 class User(db.Model):
@@ -33,18 +40,35 @@ class Cafes(db.Model):
     img_url=db.Column(db.String(300),nullable=False,default="none")
     added_by=db.Column(db.String(80),nullable=False,default="none")
     osm_id=db.Column(db.String(50),unique=True,nullable=True)
+    reviews=db.relationship("Reviews",backref="cafe",order_by="desc(Reviews.created_at)",cascade="all, delete-orphan")
+    food_items=db.relationship("Food",backref="cafe",order_by="desc(Food.counter)",cascade="all,delete-orphan")
+
+
+@property
+def average_rating(self):
+    if self.rating_count==0:
+        return 0
+    return self.total_rating/self.rating_count
 
 class Reviews(db.Model):
     r_id=db.Column(db.Integer,primary_key=True)
-    c_id=db.Column(db.Integer,db.ForeignKey("Cafes.c_id"))
-    userid=db.Column(db.Integer,db.ForeignKey("User.id"),nullable=False)
-    name=db.Column(db.String(80),db.ForeignKey("User.name"))
-    rating=db.Column(db.Integer)
-    remark=db.Column(db.String(300))
-    created_at=db.Column(db.DateTime,nullable=True)
+    c_id=db.Column(db.Integer,db.ForeignKey("cafes.c_id"),nullable=False)
+    userid=db.Column(db.Integer,db.ForeignKey("user.id"),nullable=False)
+    name=db.Column(db.String(80),nullable=False)
+    rating=db.Column(db.Integer,nullable=False)
+    remark=db.Column(db.Text,nullable=False)
+    created_at=db.Column(db.DateTime,nullable=True,default=lambda:datetime.now(timezone.utc))
+    user=db.relationship("User",backref="reviews")
+    
 
 class Food(db.Model):
     f_id=db.Column(db.Integer,primary_key=True)
-    c_id=db.Column(db.Integer,db.ForeignKey("Cafes.c_id"))
+    c_id=db.Column(db.Integer,db.ForeignKey("cafes.c_id"),nullable=False)
     item=db.Column(db.String(80),nullable=False)
     counter=db.Column(db.Integer,default=0)
+
+class FoodLikes(db.Model): #for unique likes from users
+    l_id=db.Column(db.Integer,primary_key=True)
+    f_id=db.Column(db.Integer,db.ForeignKey("food.f_id"),nullable=False)
+    userid=db.Column(db.Integer,db.ForeignKey("user.id"),nullable=False)
+    __table_args__=(db.UniqueConstraint("f_id","userid"),)

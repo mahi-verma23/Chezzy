@@ -1,5 +1,5 @@
 from flask import Flask,render_template,session,flash,url_for,request,redirect
-from models import db,User,Pending
+from models import db,User,Pending,Cafes,Reviews,Food,ALLOWED_VIBES,DEFAULT_FOODITEMS
 from werkzeug.security import generate_password_hash,check_password_hash
 from datetime import timedelta,datetime,timezone
 from functools import wraps
@@ -185,7 +185,42 @@ def add():
 @login_required
 def profile():
     user=db.session.get(User,session["user_id"])
+    return render_template("profile.html",user=user)
 
+@app.route("/review/<int:c_id>",methods=["POST"])
+@login_required
+def add_review(c_id):
+    cafe=db.session.get(Cafes,c_id)
+    if not cafe:
+        flash("Cafe not found","error")
+        return redirect(url_for("home"))
+    user= db.session.get(User,session["user_id"])
+
+    rating=request.form.get("rating",type=int)
+    remark=request.form.get("remark","").strip()
+
+    if not rating or rating<1 or rating>5:
+        flash("Please give a rating between 1 and 5","error")
+        return redirect(url_for("home"))
+
+    new_rev=Reviews(
+        c_id=c_id,
+        userid=user.id,
+        name=user.name,
+        rating=rating,
+        remark=remark
+    )
+
+    db.session.add(new_rev)
+    db.session.commit()
+
+    cafe.total_rating+=rating;
+    cafe.rating_count+=1;
+    average=cafe.total_rating/cafe.rating_count;
+
+
+    flash("Review submitted.Thank you!","success")
+    return redirect(url_for("home"))
 
 
 
