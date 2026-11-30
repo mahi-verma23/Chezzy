@@ -373,3 +373,31 @@ footer{
     transform: scale(1.02);
   }
 }
+
+/*cup rating icons*/
+.cup-rating{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rating-cup{
+  object-fit: contain;
+  display: block;
+}
+.cup-rating span{
+  margin-left: 6px;
+  font-size: 0.85rem;
+  color: #999;
+}
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 50px;
+  background-color: var(--latte);
+  color: var(--dark-mocha);
+  font-size: 0.80rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

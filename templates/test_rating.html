@@ -1,0 +1,28 @@
+{% from "_components.html" import cup_rating %}
+{% from "_components.html" import vibe_badge %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cup rating test</title>
+    <link href="{{url_for('static',filename='style.css')}}" rel="stylesheet">
+</head>
+<body>
+    <h2>test</h2>
+    <h3>rating 3.6</h3>
+    {{cup_rating(3.6,10)}}
+
+    <h3>rating:2.5</h3>
+    {{cup_rating(2.5,4)}}
+
+    <h3>no rating</h3>
+    {{cup_rating(0,0)}}
+    
+
+    {{vibe_badge('cozy')}}
+    {{vibe_badge('study-friendly')}}
+    {{vibe_badge('unknown')}}
+    
+</body>
+</html>

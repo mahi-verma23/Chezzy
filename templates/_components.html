@@ -1,0 +1,66 @@
+{% macro cup_rating(average_rating,rating_count) %}
+
+    {% set filled_cups = (average_rating+0.5) | round | int %}
+    
+    <div class="cup-rating">
+        {% if rating_count==0 %}
+            {% for i in range(5)  %}
+                <img src="{{url_for('static',filename='/assets/icons/cup-outline.svg')}}" alt="empty" class="rating-cup">
+            {% endfor %}
+        
+            <span>no ratings yet</span>
+        {% else %}
+            {% for i in range(5) %}
+                {% if i < filled_cups %}
+                    <img src="{{url_for('static',filename='/assets/icons/cup-fill.svg')}}" alt="fill" class="rating-cup">
+                
+                {% endif %}
+                {% else %}
+                    <img src="{{url_for('static',filename='/assets/icons/cup-outline.svg')}}" alt="empty" class="rating-cup">            
+            
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% macro vibe_badge(vibe) %}
+
+    {% set emojis={
+        'cozy':'🤗'
+        ,"pet-friendly":'🐶',
+        "outdoor":'🌳'
+        ,"study-friendly":'📝',
+        "vegan":'🥬',
+        "wifi":'🛜',
+        "rooftop":'🌆',
+        "music":'🎵',
+        "dance-floor":'🪩',
+        "family":'👨‍👩‍👧‍👦',
+        "kids-friendly":'👶',
+        "work-friendly":'💻',
+        "breakfast":'🍴',
+        "quiet":'🤫',
+        "vintage":'🤓',
+        "date-spot":'💕',
+        "late-night":'🌠',
+        "bookish":'📚',
+        "board-games":'🏁',
+        "pure-veg":'💚',
+        "restaurant":'🍽️',
+        "fine-dining":'🍷',
+        "party":'🥳',
+        "buffet":'😋',
+        "bar":'🍻',
+        "thai":'🍜',
+        "chinese":'🏮',
+        "italian":'🍝',
+        "bakery":'🍰',
+        "korean":'🫰'
+    }
+        %}
+        <span class="badge">
+            {{emojis.get(vibe|lower,'')}}
+            {{vibe}}
+
+        </span>
+{% endmacro %}

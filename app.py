@@ -222,6 +222,9 @@ def add_review(c_id):
     flash("Review submitted.Thank you!","success")
     return redirect(url_for("home"))
 
+@app.route('/test-rating')
+def test_rating():
+    return render_template('test_rating.html')
 
 
 @app.route("/logout")
