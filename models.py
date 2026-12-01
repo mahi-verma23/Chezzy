@@ -44,11 +44,11 @@ class Cafes(db.Model):
     food_items=db.relationship("Food",backref="cafe",order_by="desc(Food.counter)",cascade="all,delete-orphan")
 
 
-@property
-def average_rating(self):
-    if self.rating_count==0:
-        return 0
-    return self.total_rating/self.rating_count
+    @property
+    def average_rating(self):
+        if self.rating_count==0:
+            return 0
+        return self.total_rating / self.rating_count
 
 class Reviews(db.Model):
     r_id=db.Column(db.Integer,primary_key=True)

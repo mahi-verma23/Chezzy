@@ -1,1 +1,34 @@
 {% extends "layout.html" %}
+{% block title %}
+Cafes-chezzy{% endblock  %}
+{% block content %}
+
+    {% from "_components.html" import cafe_card %}
+
+    <section class="cafes_page">
+        <header class="cafe_head">
+            <h1>Cafes near you</h1>
+            <p>Cafes listed {{cafe_count}}</p>
+        </header>
+        <div class="filter">
+        </div>
+
+        <div class="cafesl">
+            {% for cafe in cafes  %}
+                {{cafe_card(cafe)}}
+            {% else %}
+                <p>No cafes found</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+
+
+{% endblock %}
+
+
+
+
+
+

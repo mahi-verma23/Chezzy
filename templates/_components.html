@@ -64,3 +64,45 @@
 
         </span>
 {% endmacro %}
+
+{% macro cafe_card(cafe) %}
+
+    {% set vibes=cafe.vibe.split(',') if cafe.vibe else[] %}
+
+    <a href="{{url_for('cafes',cafe_id=cafe.c_id)}}" class="cafe_card" data-lat="{{cafe.latitude}}"
+    data-long="{{cafe.longitude}}">
+    <div class="card_img">
+         <div class="cafe_gradien gradient-{{cafe.c_id % 4}}">
+                <span class="coffee-card">🍵</span>
+        </div>
+        {% if cafe.img_url %}
+            <img src="{{cafe.img_url}}" alt="{{cafe.c_name}}" class="cafe_photo" onerror="this.style.display='none';">
+    
+           
+        
+        {% endif %}
+    </div>
+    <div class="card_content">
+        <h3 class="cafe_name">{{cafe.c_name}}</h3>
+        <p class="location">{{cafe.city}} 
+            <br>
+            {{cafe.address}}
+            <span class="cafe_distance"></span>
+        </p>
+        <div class="card_vibe">
+            {% for vibe in vibes[:3] %}
+                {{ vibe_badge(vibe.strip()) }}
+            
+            {% endfor %}
+            {% if vibes|length > 3 %}
+                <span class="vibe_more">+{{vibes|length - 3}} </span>
+            {% endif %}
+        </div>
+        <div class="card_rating">
+            {{cup_rating(cafe.average_rating,cafe.rating_count)}}
+        </div>
+        <span class="card_details">View details - </span>
+
+    </div>
+    </a>
+{% endmacro %}

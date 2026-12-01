@@ -187,6 +187,11 @@ def profile():
     user=db.session.get(User,session["user_id"])
     return render_template("profile.html",user=user)
 
+@app.route("/cafes")
+def cafes():
+    all_cafes=Cafes.query.order_by(Cafes.created_at.desc()).all()
+    return render_template("list.html",cafes=all_cafes,cafe_count=len(all_cafes))
+
 @app.route("/review/<int:c_id>",methods=["POST"])
 @login_required
 def add_review(c_id):
