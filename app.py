@@ -50,7 +50,6 @@ def login_required(f):
 @app.route("/home")
 @login_required
 def home():
-    flash("test message is working","success")
     return render_template("home.html")
 
 
@@ -191,6 +190,14 @@ def profile():
 def cafes():
     all_cafes=Cafes.query.order_by(Cafes.created_at.desc()).all()
     return render_template("list.html",cafes=all_cafes,cafe_count=len(all_cafes))
+    # all_cafes=[]
+    # return render_template("list.html",cafes=all_cafes,cafe_count=0)
+
+@app.route("/cafe_detail/<int:c_id>")
+@login_required
+def cafe_detail(c_id):
+    cafe=Cafes.query.get_or_404(c_id)
+    return render_template("cafe.html",cafe=cafe)
 
 @app.route("/review/<int:c_id>",methods=["POST"])
 @login_required

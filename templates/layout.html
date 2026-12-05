@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    {% block head_extra %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css"
+	integrity="sha256-WdbqLCPNz8wdI4pj0sgfro615mrVokisx2mybHOChVA=" crossorigin="anonymous">
+    {% endblock %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>  {% block title %}chezzy{% endblock title %}</title>
@@ -85,5 +89,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{url_for('static',filename='style.js')}}" ></script>
+    {% block scripts_extra %}
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet-global.js"
+	integrity="sha256-dptkqQa8wLcbuIJF0NSi6hf3kp8/WMbPnEzgQAyzZqI=" crossorigin="anonymous"></script>
+    <script src="{{url_for('static',filename='map.js')}}"></script>
+    {% endblock %}
 </body>
 </html>

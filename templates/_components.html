@@ -69,7 +69,7 @@
 
     {% set vibes=cafe.vibe.split(',') if cafe.vibe else[] %}
 
-    <a href="{{url_for('cafes',cafe_id=cafe.c_id)}}" class="cafe_card" data-lat="{{cafe.latitude}}"
+    <a href="{{url_for('cafe_detail',c_id=cafe.c_id)}}" class="cafe_card" data-lat="{{cafe.latitude}}"
     data-long="{{cafe.longitude}}">
     <div class="card_img">
          <div class="cafe_gradien gradient-{{cafe.c_id % 4}}">

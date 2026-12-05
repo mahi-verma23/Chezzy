@@ -6,18 +6,27 @@ Cafes-chezzy{% endblock  %}
     {% from "_components.html" import cafe_card %}
 
     <section class="cafes_page">
+        <div class="filterar"></div>
+
         <header class="cafe_head">
             <h1>Cafes near you</h1>
             <p>Cafes listed {{cafe_count}}</p>
         </header>
-        <div class="filter">
-        </div>
 
         <div class="cafesl">
             {% for cafe in cafes  %}
                 {{cafe_card(cafe)}}
             {% else %}
-                <p>No cafes found</p>
+                <div class="quest">
+                    <div class="qicon">☕</div>
+                    <h2>no cafes</h2>
+                    <p>wander the map to discover cafe!</p>
+
+                    <div class="qactions">
+                        <a href="#" class="qbtn">Open map</a>
+                        <a href="#" class="qbtn">Add a cafe</a>
+                    </div>
+                </div>
             {% endfor %}
         </div>
     </section>
