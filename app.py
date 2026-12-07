@@ -3,6 +3,7 @@ from models import db,User,Pending,Cafes,Reviews,Food,ALLOWED_VIBES,DEFAULT_FOOD
 from werkzeug.security import generate_password_hash,check_password_hash
 from datetime import timedelta,datetime,timezone
 from functools import wraps
+from flask_login import current_user
 
 app = Flask(__name__)
 app.secret_key="1234"
@@ -50,7 +51,21 @@ def login_required(f):
 @app.route("/home")
 @login_required
 def home():
-    return render_template("home.html")
+    user = db.session.get(User, session["user_id"])
+
+    avatar_map={
+    "character_1m_full_body.png": "character_1m_circle.png",
+    "character_2m_full_body.png": "character_2m_circle.png",
+    "character_3m_full_body.png": "character_3m_circle.png",
+
+    "character_1-bf.png": "character_1fc.png",
+    "character_2bf.png": "character_2fc.png",
+    "character_3-bf.png": "character_3fc.png",
+    "character_4-bf.png": "character_4fc.png"
+    }
+    avatar_fn=user.avatar.split("/")[-1]
+    circle_avatar=avatar_map.get(avatar_fn)
+    return render_template("home.html",user=current_user,circle_avatar=circle_avatar)
 
 
 @app.route("/register",methods=["POST","GET"])

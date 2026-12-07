@@ -3,5 +3,10 @@
 {% block content %}
 <h1>Welcome to Chezzy</h1>
 <p>Find your next favourite cafe.</p>
-    <div id="map"></div>
+    <div class="mapwrap" id="mapwrap" data-avatar="{{url_for('static',filename='assets/avatars/nine_separate_avatar_images/' + circle_avatar)}}">
+        <div class="locstat" id="locstat">Finding you....</div>
+        <div id="map"></div>
+        <button class="recenter" id="recenter">Find me<i data-lucide="locate"></i></button>
+        <div id="maptoa" class="maptoa"></div>
+    </div>
 {% endblock %}
