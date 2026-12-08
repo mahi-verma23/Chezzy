@@ -22,7 +22,7 @@ const wrapper=document.getElementById("mapwrap");
 let map = null;
 if(mapElement && wrapper){
     map = new L.LeafletMap("map",{
-        center: [0, 0],zoom:16,zoomControl:false,minZoom:12,maxZoom:19,tap:true,zoomControl:true
+        center: [0, 0],zoom:16,zoomControl:false,minZoom:12,maxZoom:90,tap:true,zoomControl:true
     });
     new L.TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 }
