@@ -1,9 +1,11 @@
-from flask import Flask,render_template,session,flash,url_for,request,redirect
+from flask import Flask,render_template,session,flash,url_for,request,redirect,jsonify
 from models import db,User,Pending,Cafes,Reviews,Food,ALLOWED_VIBES,DEFAULT_FOODITEMS
 from werkzeug.security import generate_password_hash,check_password_hash
 from datetime import timedelta,datetime,timezone
 from functools import wraps
 from flask_login import current_user
+import math
+import requests
 
 app = Flask(__name__)
 app.secret_key="1234"
@@ -27,11 +29,18 @@ def delete_pending():
     if expired:
         db.session.commit()
 
+    #check unauth api requests
+    if request.path.startswith("/api/") and "user_id" not in session:
+        return jsonify({"error":"login required"}),401
+    
     #checks whether loggedin users still exist
     if "user_id" in session:
         user=db.session.get(User,session["user_id"])
         if not user:
             session.clear()
+            if request.path.startswith("/api/"):
+                return jsonify({"error":"login required"}),401
+            
             flash("Your session has expired.Please login again","error")
             return redirect(url_for("login"))
 
@@ -252,6 +261,43 @@ def add_review(c_id):
 @app.route('/test-rating')
 def test_rating():
     return render_template('test_rating.html')
+
+@app.route("/api/nearby",methods=["POST"])
+def nearby_cafes():
+    data = request.get_json(silent=True)
+    if not isinstance(data,dict):
+        return jsonify({"error":"invalid or missing JSON body"}),400
+
+    latitude=data.get("latitude")
+    longitude=data.get("longitude")
+
+    if (isinstance(latitude,bool)or
+        not isinstance(latitude,(int,float))or
+        not math.isfinite(latitude)or
+        not -90 <= latitude <=90):
+        return jsonify({"error":"Invalid latitude"}),400
+
+    if (isinstance(longitude,bool) or
+        not isinstance(longitude,(int,float))or
+        not math.isfinite(longitude) or
+        not -180<=longitude<=180):
+
+        return jsonify({"error":"Invalid longitude"}),400
+
+    radius = data.get("radius",1500)
+
+    if (isinstance(radius,bool) or
+        not isinstance(radius,(int,float))or
+        not math.isfinite(radius)
+        or not 200<=radius<=3000):
+        return jsonify({"error":"Invalid radius must be between 200 and 3000m "}),400
+
+    return jsonify({"message":"Coordinates valid",
+                    "latitude":latitude,
+                    "longitude":longitude,
+                    "radius":radius}),200
+    overpass_url = "https://overpass-api.de/api/interpreter"
+
 
 
 @app.route("/logout")
